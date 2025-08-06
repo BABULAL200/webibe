@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BP Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f6fa;
+      color: #333;
+    }
+
+    /* Logo Top Section */
+    .logo-top {
+      background: #fff;
+      padding: 10px 0;
+      text-align: center;
+      border-bottom: 1px solid crimson;
+    }
+    .logo-top img {
+      max-height: 120px;
+      width: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 3px solid crimson;
+      background: #fff;
+      justify-content: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 700;
+      color: crimson;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero {
+      text-align: center;
+      background: #fff;
+      padding: 40px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hero h1 {
+      font-size: 36px;
+      margin: 0;
+    }
+    .hero h1 .red {
+      color: crimson;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #555;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      background-color: crimson;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .whatsapp-btn img {
+      width: 20px;
+    }
+    .note {
+      color: #777;
+      font-size: 14px;
+    }
+    .note span {
+      color: crimson;
+      font-weight: 600;
+    }
+    .feature-box, .card, .trust-contact {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      margin: 30px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .feature-box h2, .card h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #e01e37;
+    }
+    .feature-box ul, .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .feature-box ul li::before {
+      content: '✔';
+      color: crimson;
+      position: absolute;
+      left: 0;
+    }
+    .feature-box ul li {
+      font-size: 16px;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .card-plan {
+      background: #ffffff;
+      border: 2px solid #e01e37;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 15px 0;
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .card-plan:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      border-color: #c91c31;
+      background-color: #fff5f6;
+    }
+    .card-plan h3 {
+      font-size: 24px;
+      color: #e01e37;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .card-plan p {
+      font-size: 18px;
+      color: #444;
+      margin: 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .trust-item {
+      text-align: center;
+    }
+    .trust-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .trust-item p {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #102c57;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 40px;
+      border-top: 1px solid #ddd;
+      padding-top: 30px;
+    }
+    .contact-row .meeting {
+      text-align: center;
+    }
+    .meeting .label {
+      font-size: 14px;
+      color: #2f655d;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+    .meeting .number {
+      font-size: 28px;
+      font-weight: bold;
+      color: #102c57;
+    }
+    .social {
+      text-align: center;
+    }
+    .social .label {
+      font-size: 14px;
+      color: #2f655d;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .social-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      background: #dff2ef;
+      padding: 10px;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+    }
+    .social-icons a:hover {
+      background: #bae0d6;
+    }
+    .social-icons img {
+      width: 20px;
+      height: 20px;
+    }
+    footer {
+      background-color: #1f1f1f;
+      color: #ccc;
+      padding: 40px 20px;
+    }
+    footer h3 {
+      margin-top: 0;
+      color: #fff;
+    }
+    footer ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 20px;
+    }
+    footer ul li {
+      margin-bottom: 10px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .footer-social a img {
+      filter: brightness(0) invert(1);
+    }
+    .copyright {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+    .red {
+      color: crimson;
+    }
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .card-plan h3 {
+        font-size: 20px;
+      }
+      .contact-row {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Logo Top Section -->
+  <div class="logo-top">
+    <img src="bp11.jpg" alt="Top Logo">
+  </div>
+
+  <!-- ✅ Brand Header -->
+ 
+
+  <!-- ✅ Hero Section -->
+  <section class="hero">
+    <h1><span class="red">Website Design</span></h1>
+    <h2>Smart Websites That Work for You 24/7</h2>
+    <p>We craft websites that not only look great but also deliver measurable business results round the clock.</p>
+    <a href="https://wa.me/9166477116" class="whatsapp-btn">
+      <img src="https://img.icons8.com/ios-filled/25/ffffff/whatsapp.png" alt="WhatsApp Icon">
+      +91 9166477116
+    </a>
+    <p class="note">For faster service <span>WhatsApp us</span> now.</p>
+  </section>
+
+  <!-- ✅ Features -->
+  <section class="feature-box">
+    <h2>Website Design</h2>
+    <ul>
+      <li>Online Presence 24/7</li>
+      <li>Responsive Designs</li>
+      <li>Deliver Business Info Fast</li>
+      <li>Enhance Business Credibility</li>
+      <li>Increase Revenue</li>
+    </ul>
+  </section>
+
+  <section class="feature-box">
+    <h2>Digital Marketing</h2>
+    <ul>
+      <li>Cost-Effective Campaigns</li>
+      <li>Target Right Audience</li>
+      <li>Improve Conversion Rate</li>
+      <li>Boost Customer Reach</li>
+    </ul>
+  </section>
+
+  <section class="feature-box">
+    <h2>Social Media Marketing</h2>
+    <ul>
+      <li>Connect with Customers</li>
+      <li>Generate Leads</li>
+      <li>Stay Ahead of Competitors</li>
+      <li>Build Brand Loyalty</li>
+    </ul>
+  </section>
+
+  <!-- ✅ Pricing Plans -->
+  <section class="card">
+    <h2>Affordable Plans</h2>
+    <div class="card-plan">
+      <h3>Starter</h3>
+      <p>₹4,999 &ndash; 3 Pages Website</p>
+    </div>
+    <div class="card-plan">
+      <h3>Pro</h3>
+      <p>₹9,999 &ndash; 5 Pages Webside +</p>
+    </div>
+  </section>
+
+  <!-- ✅ Trust Section -->
+  <section class="trust-contact">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <img src="https://img.icons8.com/ios-filled/100/000080/handshake-heart.png" alt="Reliable">
+        <p>Reliable</p>
+      </div>
+      <div class="trust-item">
+        <img src="https://img.icons8.com/ios-filled/100/000080/conference-call.png" alt="Expert Team">
+        <p>Expert Team</p>
+      </div>
+      <div class="trust-item">
+        <img src="https://img.icons8.com/ios-filled/100/000080/idea.png" alt="Proactive">
+        <p>Proactive</p>
+      </div>
+      <div class="trust-item">
+        <img src="https://img.icons8.com/ios-filled/100/000080/speed.png" alt="Fast Delivery">
+        <p>Fast Delivery</p>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="meeting">
+        <div class="label">SCHEDULE MEETING</div>
+        <div class="number">9166477116</div>
+      </div>
+      <div class="social">
+        <div class="label">FIND US ON</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/50/000000/facebook-new.png" alt="Facebook"></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/50/000000/twitter.png" alt="X"></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/50/000000/instagram-new.png" alt="Instagram"></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/50/000000/linkedin.png" alt="LinkedIn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <h3>Services</h3>
+    <ul>
+      <li>› Money Transfer software</li>
+      <li>› DTH Recharge Software</li>
+      <li>› ALL In One Recharge App</li>
+      <li>› Mobile Recharge Portal</li>
+    </ul>
+    <h3>Company Policy</h3>
+    <ul>
+      <li>› Refund Policy</li>
+      <li>› Terms and Conditions</li>
+      <li>› Privacy Policy</li>
+    </ul>
+    <h3>Contact info</h3>
+    <ul>
+      <li>🏠 2nd Floor, Nakoda Nagar, Pratap Nagar , Udaipur, Raj</li>
+      <li>📞 +91 9166477116</li>
+      <li>✉️ info@degital.com</li>
+    </ul>
+    <h3>Follow Us:</h3>
+    <div class="footer-social">
+      <a href="#"><img src="https://img.icons8.com/ios-filled/20/ffffff/facebook.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/20/ffffff/instagram-new.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/20/ffffff/twitter.png"/></a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/20/ffffff/youtube-play.png"/></a>
+    </div>
+    <div class="copyright">
+      © 2008-2025 All rights reserved by WEBVIBE™, a registered trademark of WEBVIBE STUDIO DEVELOPMENT.
+    </div>
+  </footer>
+</body>
+</html>
